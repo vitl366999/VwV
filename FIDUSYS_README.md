@@ -9,6 +9,7 @@
 - Чеклист верификации после правок: [manage_fidusys_diff.md](manage_fidusys_diff.md)
 - Быстрый старт и онбординг: [docs/USER_ONBOARDING_FLOW.md](docs/USER_ONBOARDING_FLOW.md)
 - Граф способностей Kahn DAG: [docs/diagrams/capability_dag.md](docs/diagrams/capability_dag.md)
+- Среда Arena AI, локальный Windows-корень и изоляция Google Drive: [docs/ARENA_AI_WORKSPACE.md](docs/ARENA_AI_WORKSPACE.md)
 - Иерархия прав и безопасность Kilo Code: [docs/KILOCODE_AGENT_IGNORE_GUIDE.md](docs/KILOCODE_AGENT_IGNORE_GUIDE.md)
 - База GUI-гайдов: [APPS_GUI_GUIDES/index.md](APPS_GUI_GUIDES/index.md)
 

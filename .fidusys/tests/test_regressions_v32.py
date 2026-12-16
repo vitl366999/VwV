@@ -442,5 +442,30 @@ class TestRegressionsV32(unittest.TestCase):
                 if in_fence:
                     self.assertNotIn("fidusys:dump-scope", line, f"Stray marker inside code fence in {cs.name}")
 
+    def test_31_arena_workspace_profile_and_no_retired_local_root(self):
+        root = Path(PROJECT_ROOT)
+        retired = "FiduSys_v" + "261212"
+        current = "FiduSys_v261216_arena_ai"
+        from tools.jsonc_utils import load_jsonc
+
+        cfg = load_jsonc(root / ".kilo" / "kilo.jsonc")
+        for name in ("fidusys", "web-fetch", "sysinternals", "nmap"):
+            cmd = cfg["mcp"][name]["command"]
+            self.assertTrue(
+                any(current in str(part) for part in cmd),
+                f"MCP {name} must use current local root: {cmd}",
+            )
+            self.assertFalse(any(retired in str(part) for part in cmd), name)
+        arena_doc = root / "docs" / "ARENA_AI_WORKSPACE.md"
+        self.assertTrue(arena_doc.is_file())
+        doc_txt = arena_doc.read_text(encoding="utf-8")
+        self.assertIn("Arena_AI_Agent", doc_txt)
+        self.assertIn("[MANUAL HOST EXECUTION ONLY]", doc_txt)
+        self.assertIn("docs/ARENA_AI_WORKSPACE.md", (root / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertNotIn(retired, (root / ".kilo" / "kilo.jsonc").read_text(encoding="utf-8"))
+        for md in (root / "docs").rglob("*.md"):
+            self.assertNotIn(retired, md.read_text(encoding="utf-8"), str(md))
+
+
 if __name__ == "__main__":
     unittest.main()

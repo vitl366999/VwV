@@ -1,0 +1,89 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FiduSys CLI: next-step",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/.fidusys/cli.py",
+      "args": [
+        "next-step"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": "${workspaceFolder}/.fidusys"
+      }
+    },
+    {
+      "name": "FiduSys CLI: status",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/.fidusys/cli.py",
+      "args": [
+        "status"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": "${workspaceFolder}/.fidusys"
+      }
+    },
+    {
+      "name": "FiduSys Test Suite (CLI)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/.fidusys/cli.py",
+      "args": [
+        "test"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": "${workspaceFolder}/.fidusys"
+      }
+    },
+    {
+      "name": "Python Debugger: Unittest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": [
+        "discover",
+        "-s",
+        ".fidusys/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "purpose": [
+        "debug-test"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": "${workspaceFolder}/.fidusys"
+      }
+    },
+    {
+      "name": "FiduSys MCP Server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/.fidusys/mcp_server.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": "${workspaceFolder}/.fidusys"
+      }
+    }
+  ]
+}

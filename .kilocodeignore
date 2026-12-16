@@ -1,0 +1,8 @@
+# FiduSys v3.2 — Hard Read/Edit Exclusions
+.env
+*.env
+**/.env*
+.fidusys/*.db*
+.fidusys/chrono_state.db*
+**/*.db*
+**/*.sqlite*

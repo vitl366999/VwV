@@ -1,0 +1,125 @@
+{
+  "files.eol": "\n",
+  "files.associations": {
+    "*.jsonc": "jsonc",
+    "*.md": "markdown"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    ".fidusys/chrono_state.db-wal": true,
+    ".fidusys/chrono_state.db-shm": true,
+    ".fidusys/chrono_state.db-journal": true,
+    ".fidusys/tmp/**": true
+  },
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.kilo/node_modules/**": true,
+    "**/.fidusys/tmp/**": true,
+    "**/.fidusys/chrono_state.db-wal": true,
+    "**/.fidusys/chrono_state.db-shm": true,
+    "**/.fidusys/chrono_state.db-journal": true,
+    "**/__pycache__/**": true
+  },
+  "search.exclude": {
+    ".fidusys/chrono_state.db*": true,
+    "**/*.db*": true,
+    "**/*.sqlite*": true,
+    ".fidusys/tmp/**": true,
+    ".kilo/node_modules/**": true,
+    ".git/**": true,
+    "**/__pycache__/**": true
+  },
+  "python.defaultInterpreterPath": "python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/.fidusys"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    ".fidusys/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "python.terminal.executeInFileDir": false,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    },
+    "editor.rulers": [
+      100
+    ]
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.tabSize": 2
+  },
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell"
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.env.windows": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "powershell.integratedConsole.showOnStartup": false,
+  "powershell.integratedConsole.suppressStartupBanner": true,
+  "powershell.codeFormatting.useCorrectCasing": true,
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.powershell",
+    "editor.tabSize": 4
+  },
+  "shellcheck.enable": true,
+  "shellcheck.customArgs": [
+    "-x"
+  ],
+  "markdown.preview.breaks": false,
+  "markdown.validate.enabled": true,
+  "markdown.updateLinksOnFileMove.enabled": "prompt",
+  "markdown.copyFiles.destination": {
+    "/APPS_GUI_GUIDES/vmware-ws/**/*": "/APPS_GUI_GUIDES/vmware-ws/_assets/${fileName}",
+    "**/*.md": "_assets/${fileName}"
+  },
+  "markdown.extension.toc.levels": "2..6",
+  "markdown.extension.toc.updateOnSave": false,
+  "markdown.extension.list.indentationSize": "adaptive",
+  "[markdown]": {
+    "editor.formatOnSave": false,
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false
+  },
+  "errorLens.enabledDiagnosticLevels": [
+    "error",
+    "warning"
+  ],
+  "errorLens.followCursor": "allLines",
+  "errorLens.messageBackgroundMode": "message",
+  "errorLens.fontStyleItalic": true,
+  "git.blame.editorDecoration.enabled": true,
+  "editor.formatOnSave": false,
+  "editor.guides.bracketPairs": true,
+  "breadcrumbs.enabled": true,
+  "minimap.enabled": true
+}

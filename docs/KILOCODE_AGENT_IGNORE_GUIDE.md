@@ -1,0 +1,6 @@
+# Права доступа Kilo Code, `.kilocodeignore` и защита хоста (`M11`)
+
+- **SSoT прав и приоритет:** все права `permission` централизованы в `.kilo/kilo.jsonc` по правилу **Last Matching Rule Wins**. Первым в `permission.{read,edit,bash}` идёт `"*"`, затем `allow`, затем конкретные `deny` (с точечным допуском `.env.example` после `**/.env*`). В `.kilo/agents/*.md` запрещены `permission:` и `model:`.
+- **Обслуживание по Варианту A:** `fidusys-script-automator` редактирует `.fidusys/{tools,probes,tests,cheatsheets}/**`; `fidusys-cheatsheet-compiler` редактирует `docs/**`, `.fidusys/cheatsheets/**`, `APPS_GUI_GUIDES/**`; `.fidusys/core/**`, `.fidusys/middleware/**` и `.kilo/**` защищены от субагентов.
+- **Паритет барьеров безопасности:** плагин `.kilo/plugin/fidusys-safety-guard.ts` (сегментация `bash` по `&&`, `||`, `;`, `|`, `\n`) и Python-пайплайн `OutboundProbeDispatchPipeline` синхронно блокируют `Invoke-Expression`/`iex`, деструктивные команды хоста, повышение прав (`sudo`/`gsudo`/`runas`/`Start-Process -Verb RunAs`) и доступ к `.env`/`*.db*`/`*.sqlite*`/`*.pem`/`*.key` (включая `sqlite3`, `Copy-Item`, `Move-Item`, `cp`, `mv`, кроме `.env.example`).
+- **Перезагрузка:** после правок `.kilo/kilo.jsonc`, `.kilo/plugin/*.ts` или `.kilocodeignore` выполните `kilo config check` и `/reload` (в VS Code — **Developer: Reload Window**).

@@ -1,0 +1,24 @@
+{
+  "recommendations": [
+    "kilocode.kilo-code",
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "ms-vscode.powershell",
+    "timonwong.shellcheck",
+    "yoavbls.pretty-ts-errors",
+    "usernamehw.errorlens",
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml",
+    "yy0931.vscode-sqlite3-editor",
+    "humao.rest-client",
+    "davidanson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
+    "bierner.github-markdown-preview",
+    "bierner.markdown-mermaid",
+    "yahyabatulu.vscode-markdown-alert",
+    "bpruitt-goddard.mermaid-markdown-syntax-highlighting",
+    "bierner.markdown-yaml-preamble",
+    "ms-vscode-remote.remote-ssh"
+  ],
+  "unwantedRecommendations": []
+}

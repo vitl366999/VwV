@@ -1,0 +1,102 @@
+{
+  "manifest_version": "3.2",
+  "state_hash": "07d85cc28f34ef29146adb51cad8d3642c69fd4b3a8fef91f161f341b1798dee",
+  "state": {
+    "knowledge.cheatsheet.cheatsheet_network_discovery_full_v1.sha256": {
+      "value": "6bfe095cb4d8dc3d96fcea6b48affdebdd67e533b4e086bf8666112018f083ff",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 26
+    },
+    "knowledge.cheatsheet.cheatsheet_network_discovery_v1.sha256": {
+      "value": "857bfc0b8d6cf86dbd36cd694eb9d239d0e5fd2d799aeb366976d7be22f85f07",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 27
+    },
+    "knowledge.cheatsheet.cheatsheet_powershell_automation_v1.sha256": {
+      "value": "2aee1a431b6938275e4fe51dd289b6355b58ece32ac9569a499a012af01a8cac",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 28
+    },
+    "knowledge.cheatsheet.cheatsheet_router_config_v1.sha256": {
+      "value": "e4db3ca4a45d6c14fb4472c1a1a09fc69c96ce89691f028efd253b0e56a7dccc",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 29
+    },
+    "knowledge.cheatsheet.cheatsheet_vmware_lab_isolated_deploy_v1.sha256": {
+      "value": "83fc8dc7103123aa01ce8527cae4b6416ea77bfddc276dff4025804dacaa768d",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 30
+    },
+    "knowledge.cheatsheet.cheatsheet_vmware_lab_v1.sha256": {
+      "value": "181ba50f639d9074b41616bbf21680cf0c132dfcfc712495a2ea94a2be4d6df5",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 31
+    },
+    "knowledge.cheatsheet.cheatsheet_windows_bcd_repair_v1.sha256": {
+      "value": "eea6150b56dc9e941dd66914f271fffac45336ece5ded86127c5604c4d5af1d8",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 41
+    },
+    "knowledge.cheatsheet.cheatsheet_windows_dism_repair_v1.sha256": {
+      "value": "eda805d489c9eb3eb275d826d599723a62aaf356a12459823ca0d6853762bfcd",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 42
+    },
+    "gui.guide._learning.index.sha256": {
+      "value": "601faeea00f5d7cdd29936f7da91ab1cda01804c2f59158312a66f113bb2e250",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 34
+    },
+    "gui.guide._workflows.index.sha256": {
+      "value": "48182c1129239e5d45b1a2dd7f61ba9edd1917ffbb56740be3a1bb4d0878a29c",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 35
+    },
+    "gui.guide.AGENTS.sha256": {
+      "value": "b4fbbc987111ab4b6ac5bd795282c69892a315773be8d1820da8ed08580cb9e0",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 43
+    },
+    "gui.guide.DOCS_STANDARD.sha256": {
+      "value": "60e620d37f5ede845c12e435623db2942fb9194d9c533e52f711eda923a369b3",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 44
+    },
+    "gui.guide.index.sha256": {
+      "value": "a789e9cb441a8db937887430fc340d5ce257c9178d99b0622fe84ef85d1200a0",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 37
+    },
+    "gui.guide.vmware_ws.index.sha256": {
+      "value": "6db079a09f40193e36e5769d6acadd3d8a3d1bd9cc5416c0654efa9cec2a01c6",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 38
+    },
+    "gui.guide.vmware_ws.virtual_network_editor.index.sha256": {
+      "value": "b7d1e9831225ebabf6175ff822624e2618a576db6351050c5eba35d3bbfe9047",
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 39
+    },
+    "workstation.runtime.python.ready": {
+      "value": true,
+      "confidence": 1.0,
+      "source": "measured",
+      "version": 16
+    }
+  }
+}

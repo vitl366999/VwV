@@ -1,0 +1,71 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "model": "kilo-auto/free",
+  "small_model": "kilo-auto/free",
+  "subagent_model": "kilo-auto/free",
+  "compaction": {
+    "auto": true,
+    "threshold_percent": 70,
+    "preserve_recent_tokens": 2500,
+    "reserved": 8000,
+    "prune": true,
+    "tail_turns": 1
+  },
+  "tool_output": {
+    "max_lines": 500,
+    "max_bytes": 10240
+  },
+  "agent": {
+    "compaction": { "model": "kilo-auto/free" },
+    "title": { "model": "kilo-auto/free" },
+    "summary": { "model": "kilo-auto/free" }
+  },
+  "mcp": {
+    "exa-search": {
+      "type": "remote",
+      "url": "https://mcp.exa.ai/mcp",
+      "headers": { "x-api-key": "{env:EXA_API_KEY}" },
+      "timeout": 15000,
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": { "Authorization": "Bearer {env:CONTEXT7_API_KEY}" },
+      "timeout": 15000,
+      "enabled": true
+    },
+    "tavily": {
+      "type": "remote",
+      "url": "https://mcp.tavily.com/mcp?tavilyApiKey={env:TAVILY_API_KEY}",
+      "timeout": 15000,
+      "enabled": false
+    }
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "**/.env*": "deny",
+      ".env.example": "allow",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "edit": {
+      "*": "ask",
+      "*.env": "deny",
+      "**/.env*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "bash": {
+      "*": "ask"
+    },
+    "external_directory": "ask",
+    "doom_loop": "ask"
+  },
+  "web_search": true,
+  "experimental": {
+    "batch_tool": true
+  }
+}

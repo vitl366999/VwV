@@ -1,0 +1,75 @@
+# FiduSys v3.2 - Git Ignore Rules
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+coverage.xml
+.venv/
+venv/
+env/
+ENV/
+
+# Local SQLite State & Temp (Never Commit)
+.fidusys/chrono_state.db*
+.fidusys/chrono_state.db-wal
+.fidusys/chrono_state.db-shm
+.fidusys/tmp/
+.fidusys/logs/
+
+# Keep canonical manifest & cheatsheets in Git (required by pre-commit hook)
+!.fidusys/state_manifest.json
+!.fidusys/cheatsheets/*.md
+
+# IDE / OS
+.vscode/*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Node / Kilo Runtime
+node_modules/
+npm-debug.log*
+*.log
+.kilo/node_modules/
+.kilo/package-lock.json
+.kilo/agent-manager.json
+
+# Secrets (NEVER COMMIT)
+.env
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Keep project structure
+!.gitignore
+!.kilocodeignore
+!AGENTS.md
+!FIDUSYS_README.md
+!manage_fidusys_diff.md
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.kilo/kilo.jsonc
+!.kilo/package.json
+!.kilo/.gitignore
+!.kilo/rules/
+!.kilo/agents/
+!.kilo/skills/
+!.kilo/commands/
+!.kilo/plugin/
+!docs/
+!APPS_GUI_GUIDES/
+
+# Pipeline backups and temp context dumps
+.ai_pipeline/
+FiduSys_Architecture_Dump_*.md

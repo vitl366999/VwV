@@ -1,0 +1,113 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "fidusys:next-step",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "next-step"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:status",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "status"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:test",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "test"],
+      "group": "test",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:test-all",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "unittest", "discover", "-s", ".fidusys/tests", "-p", "test_*.py", "-v"],
+      "group": "test",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:validate-docs",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/tools/validate_docs_consistency.py"],
+      "group": "test",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:test-mcp",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/tools/test_all_mcp_v2.py"],
+      "group": "test",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:reconcile",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "reconcile"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:compact",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "compact"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:probe:python",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "probe", "probe_python_env", "--auto"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:probe:git",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "probe", "probe_git_cli", "--auto"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:probe:sqlite",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/cli.py", "probe", "probe_sqlite_integrity", "--auto"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "fidusys:install-git-hooks",
+      "type": "shell",
+      "command": "python",
+      "args": [".fidusys/hooks/git_hooks_setup.py"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "focus": false, "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}

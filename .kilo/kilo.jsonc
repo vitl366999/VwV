@@ -1,0 +1,406 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "threshold_percent": 70,
+    "preserve_recent_tokens": 2500,
+    "reserved": 8000,
+    "prune": true,
+    "tail_turns": 1
+  },
+  "tool_output": {
+    "max_lines": 500,
+    "max_bytes": 10240
+  },
+  "reasoning_display": "expanded",
+  "terminal_command_display": "expanded",
+  "watcher": {
+    "ignore": [
+      ".fidusys/tmp/**",
+      ".fidusys/chrono_state.db-wal",
+      ".fidusys/chrono_state.db-shm",
+      ".fidusys/chrono_state.db-journal",
+      ".kilo/node_modules/**",
+      "**/__pycache__/**"
+    ]
+  },
+  "instructions": [
+    ".kilo/rules/00_meta_and_teleology.md",
+    ".kilo/rules/01_meanings_matrix.md"
+  ],
+  "mcp": {
+    "fidusys": {
+      "type": "local",
+      "command": [
+        "python",
+        "-u",
+        "D:\\Projects\\FiduSys_v261212\\.fidusys\\mcp_server.py"
+      ],
+      "environment": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1"
+      },
+      "enabled": true,
+      "timeout": 15000
+    },
+    "microsoft-learn": {
+      "type": "remote",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "enabled": true
+    },
+    "web-fetch": {
+      "type": "local",
+      "command": [
+        "python",
+        "-u",
+        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\web_fetch_mcp.py"
+      ],
+      "environment": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1"
+      },
+      "enabled": true,
+      "timeout": 15000
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "sysinternals": {
+      "type": "local",
+      "command": [
+        "python",
+        "-u",
+        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\sysinternals_mcp.py"
+      ],
+      "environment": {
+        "SYSINTERNALS_PATH": "C:\\Tools\\Sysinternals",
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1"
+      },
+      "enabled": true,
+      "timeout": 30000
+    },
+    "nmap": {
+      "type": "local",
+      "command": [
+        "python",
+        "-u",
+        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\nmap_mcp.py"
+      ],
+      "environment": {
+        "PYTHONUTF8": "1",
+        "PYTHONUNBUFFERED": "1"
+      },
+      "enabled": true,
+      "timeout": 30000
+    },
+    "tavily": {
+      "type": "remote",
+      "enabled": false
+    }
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      ".env": "deny",
+      "*.env": "deny",
+      "*.env*": "deny",
+      "**/.env*": "deny",
+      ".env.example": "allow",
+      ".fidusys/*.db*": "deny",
+      ".fidusys/chrono_state.db*": "deny",
+      "**/*.db*": "deny",
+      "**/*.sqlite*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "edit": {
+      "*": "ask",
+      ".fidusys/core/**": "deny",
+      ".fidusys/middleware/**": "deny",
+      ".fidusys/chrono_state.db*": "deny",
+      "**/*.db*": "deny",
+      "**/*.sqlite*": "deny",
+      ".env": "deny",
+      "*.env": "deny",
+      "*.env*": "deny",
+      "**/.env*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "python .fidusys/cli.py *": "allow",
+      "python -m unittest *": "allow",
+      "python .fidusys/tools/validate_*": "allow",
+      "python .fidusys/tools/test_all_mcp_v2.py*": "allow",
+      "ruff check *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "dir *": "allow",
+      "Get-ChildItem *": "allow",
+      "diskpart*": "deny",
+      "rm *": "deny",
+      "del *": "deny",
+      "erase *": "deny",
+      "rmdir *": "deny",
+      "rd *": "deny",
+      "Remove-Item *": "deny",
+      "format *": "deny",
+      "Format-Volume*": "deny",
+      "Clear-Disk*": "deny",
+      "Initialize-Disk*": "deny",
+      "bcdedit /delete*": "deny",
+      "reg delete*": "deny",
+      "runas*": "deny",
+      "gsudo*": "deny",
+      "sudo*": "deny",
+      "Start-Process*-Verb*RunAs*": "deny"
+    },
+    "fidusys_*": "allow",
+    "microsoft-learn_*": "allow",
+    "exa-search_*": "allow",
+    "context7_*": "allow",
+    "web-fetch_*": "allow",
+    "playwright_*": "ask",
+    "sysinternals_*": "ask",
+    "nmap_*": "ask",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "task": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "skill": "allow",
+    "external_directory": "deny",
+    "todowrite": "allow",
+    "doom_loop": "ask"
+  },
+  "agent": {
+    "fidusys-supervisor": {
+      "mode": "all",
+      "steps": 50,
+      "description": "Teleological Supervisor for FiduSys v3.2 — главный маршрутизатор FSM",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py *": "allow",
+          "python -m unittest *": "allow",
+          "python .fidusys/tools/validate_*": "allow",
+          "python .fidusys/tools/test_all_mcp_v2.py*": "allow",
+          "git status*": "allow"
+        },
+        "microsoft-learn_*": "allow",
+        "exa-search_*": "allow",
+        "context7_*": "allow",
+        "web-fetch_*": "allow",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny",
+        "nmap_*": "deny",
+        "webfetch": "allow",
+        "websearch": "allow"
+      }
+    },
+    "fidusys-architect": {
+      "mode": "subagent",
+      "steps": 25,
+      "description": "Kahn DAG Architect — топологическое планирование, верификация ацикличности",
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "task": "deny",
+        "microsoft-learn_*": "allow",
+        "exa-search_*": "allow",
+        "context7_*": "allow",
+        "web-fetch_*": "allow",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny",
+        "nmap_*": "deny",
+        "webfetch": "allow",
+        "websearch": "allow"
+      }
+    },
+    "fidusys-reconciler": {
+      "mode": "subagent",
+      "steps": 25,
+      "description": "Multi-Agent Reconciler — синхронизация манифеста, SHA256",
+      "permission": {
+        "edit": "deny",
+        "task": "deny",
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py reconcile*": "allow",
+          "python .fidusys/cli.py status*": "allow"
+        },
+        "microsoft-learn_*": "deny",
+        "exa-search_*": "deny",
+        "context7_*": "deny",
+        "web-fetch_*": "deny",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny",
+        "nmap_*": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "fidusys-scaffolder": {
+      "mode": "all",
+      "steps": 25,
+      "description": "ZPD Scaffolding Agent — развивающие задания и интерактивная проверка знаний (M07)",
+      "permission": {
+        "bash": "deny",
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          "APPS_GUI_GUIDES/_learning/**": "allow"
+        },
+        "microsoft-learn_*": "deny",
+        "exa-search_*": "deny",
+        "context7_*": "deny",
+        "web-fetch_*": "deny",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny",
+        "nmap_*": "deny",
+        "webfetch": "deny",
+        "websearch": "deny"
+      }
+    },
+    "fidusys-user-onboarding": {
+      "mode": "all",
+      "steps": 25,
+      "description": "User Onboarding & Career Tracker — аудит навыков, IDP, трек ZPD и UtilityCause",
+      "permission": {
+        "bash": "deny",
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          "APPS_GUI_GUIDES/_learning/**": "allow"
+        },
+        "context7_*": "deny",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny",
+        "nmap_*": "deny"
+      }
+    },
+    "fidusys-sys-diagnostician": {
+      "mode": "subagent",
+      "steps": 30,
+      "description": "Windows System Diagnostician — BCD, DISM, SFC, BSOD, Sysinternals",
+      "permission": {
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          ".fidusys/cheatsheets/**": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py *": "allow"
+        },
+        "nmap_*": "deny",
+        "playwright_*": "deny"
+      }
+    },
+    "fidusys-net-architect": {
+      "mode": "subagent",
+      "steps": 30,
+      "description": "Network Architect & Technician — L1-L3 discovery, коммутаторы, Wi-Fi, SOHO роутеры",
+      "permission": {
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          ".fidusys/cheatsheets/**": "allow",
+          "APPS_GUI_GUIDES/**": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py *": "allow",
+          "ipconfig*": "allow",
+          "arp -a*": "allow",
+          "powershell -NoProfile -Command *Get-Net*": "allow",
+          "powershell -NoProfile -Command *Resolve-DnsName*": "allow"
+        },
+        "sysinternals_*": "deny"
+      }
+    },
+    "fidusys-vm-orchestrator": {
+      "mode": "subagent",
+      "steps": 30,
+      "description": "VMware Lab Orchestrator & Builder — стенды Win11, vmrun CLI, VMnet, VNE",
+      "permission": {
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          ".fidusys/cheatsheets/**": "allow",
+          "APPS_GUI_GUIDES/**": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py *": "allow",
+          "vmrun *": "ask",
+          "vmrun.exe *": "ask"
+        },
+        "nmap_*": "deny",
+        "playwright_*": "deny"
+      }
+    },
+    "fidusys-script-automator": {
+      "mode": "subagent",
+      "steps": 30,
+      "description": "Automation Scripting Engineer — PowerShell, Python, Bash, Tools/Probes/Tests",
+      "permission": {
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          ".fidusys/tools/**": "allow",
+          ".fidusys/probes/**": "allow",
+          ".fidusys/tests/**": "allow",
+          ".fidusys/cheatsheets/**": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py *": "allow",
+          "python -m py_compile *": "allow",
+          "python -m unittest *": "allow",
+          "python .fidusys/tools/validate_*": "allow",
+          "python .fidusys/tools/test_all_mcp_v2.py*": "allow",
+          "ruff check *": "allow"
+        },
+        "nmap_*": "deny",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny"
+      }
+    },
+    "fidusys-cheatsheet-compiler": {
+      "mode": "subagent",
+      "steps": 25,
+      "description": "Cheatsheet Compiler — канонический формат, SHA256, docs, APPS_GUI_GUIDES",
+      "permission": {
+        "task": "deny",
+        "edit": {
+          "*": "deny",
+          ".fidusys/cheatsheets/**": "allow",
+          "APPS_GUI_GUIDES/**": "allow",
+          "docs/**": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "python .fidusys/cli.py reconcile*": "allow",
+          "python .fidusys/tools/validate_*": "allow"
+        },
+        "nmap_*": "deny",
+        "playwright_*": "deny",
+        "sysinternals_*": "deny"
+      }
+    }
+  }
+}

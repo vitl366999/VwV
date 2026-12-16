@@ -3,7 +3,7 @@
 ## Матрица: изменение -> обязательные гейты
 
 - `.fidusys/cheatsheets/**` или `APPS_GUI_GUIDES/**` -> `python .fidusys/cli.py reconcile` и `python .fidusys/tools/validate_docs_consistency.py`
-- `.kilo/kilo.jsonc`, `.kilo/plugin/*.ts`, `.kilocodeignore` -> `python .fidusys/tools/validate_kilo.py --mcp`, `kilo config check` и `/reload` (в VS Code — **Developer: Reload Window**)
+- `.kilo/kilo.jsonc`, `.kilo/plugin/*.ts`, `.kilocodeignore` -> `python .fidusys/tools/validate_kilo.py --mcp`, `python .fidusys/tools/sync_kilo_paths.py --check`, `kilo config check` и `/reload` (в VS Code — **Developer: Reload Window**)
 - `.kilo/agents/**`, `.kilo/skills/**`, `.kilo/commands/**`, `.kilo/rules/**`, `docs/**` -> `python .fidusys/tools/validate_docs_consistency.py`
 - `.fidusys/{core,middleware,probes,tools,tests}/*.py`, `cli.py`, `mcp_server.py` -> `python -m py_compile ...` и `python -m unittest discover -s .fidusys/tests -p "test_*.py" -v`
 - MCP-серверы (`mcp_server.py`, `web_fetch_mcp.py`, `nmap_mcp.py`, `sysinternals_mcp.py`) -> `python .fidusys/tools/test_all_mcp_v2.py`

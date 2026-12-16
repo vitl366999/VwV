@@ -3,6 +3,7 @@
 - **SSoT:** состояние — `.fidusys/chrono_state.db` + `.fidusys/state_manifest.json` (`M03`); сервис CLI/MCP — `.fidusys/core/service.py`; топология/домены/агенты — `.fidusys/core/topology.py`; права — `.kilo/kilo.jsonc` (в `.kilo/agents/*.md` запрещены `permission:` и `model:`).
 - **Слой правил:** базово загружены `rules/00..01`; on-demand раскрытие: `.kilo/rules/02..04`, `.kilo/skills/*/SKILL.md`, `APPS_GUI_GUIDES/AGENTS.md`.
 - **Среда Arena/Drive:** локальный корень `D:\Projects\FiduSys_v261216_arena_ai`; Google Drive — только папка `Arena_AI_Agent`, вне её доступ запрещён (ZERO TOLERANCE); профиль: `docs/ARENA_AI_WORKSPACE.md`.
+- **Универсальность/синхронизация:** код — только Git (Windows: pull; Arena: fetch + слияние `origin/main` + гейты), Drive код не переносит; MCP-пути `kilo.jsonc` — `tools/sync_kilo_paths.py --check`; детали: `docs/ARENA_AI_WORKSPACE.md` §§7–8.
 
 ## Цикл работы и верификация
 

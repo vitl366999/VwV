@@ -467,5 +467,29 @@ class TestRegressionsV32(unittest.TestCase):
             self.assertNotIn(retired, md.read_text(encoding="utf-8"), str(md))
 
 
+    def test_32_sync_kilo_paths_check_and_set_root_on_temp_copy(self):
+        import shutil
+        import tempfile
+
+        from tools.sync_kilo_paths import audit_kilo_paths, set_kilo_root
+
+        root = Path(PROJECT_ROOT)
+        real_kilo = root / ".kilo" / "kilo.jsonc"
+        self.assertEqual(audit_kilo_paths(real_kilo), [])
+        with tempfile.TemporaryDirectory() as td:
+            tmp_kilo = Path(td) / "kilo.jsonc"
+            shutil.copyfile(real_kilo, tmp_kilo)
+            self.assertEqual(set_kilo_root(tmp_kilo, r"D:\Projects\FiduSys_vTEST"), 4)
+            self.assertEqual(
+                audit_kilo_paths(tmp_kilo, canonical_root=r"D:\Projects\FiduSys_vTEST"), []
+            )
+            self.assertTrue(audit_kilo_paths(tmp_kilo), "canonical-root drift must be reported")
+            before = tmp_kilo.read_bytes()
+            self.assertEqual(set_kilo_root(tmp_kilo, r"D:\Projects\FiduSys_vTEST"), 4)
+            self.assertEqual(tmp_kilo.read_bytes(), before, "set-root must be idempotent")
+            with self.assertRaises(ValueError):
+                set_kilo_root(tmp_kilo, "relative/path")
+
+
 if __name__ == "__main__":
     unittest.main()

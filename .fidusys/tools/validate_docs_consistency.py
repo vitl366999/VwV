@@ -247,6 +247,10 @@ def check_no_retired_local_root() -> tuple[bool, list[str]]:
         errors.append(
             ".kilo/kilo.jsonc: missing current local root FiduSys_v261216_arena_ai"
         )
+    from tools.sync_kilo_paths import audit_kilo_paths
+
+    for e in audit_kilo_paths(KILO_ROOT / "kilo.jsonc"):
+        errors.append(f".kilo/kilo.jsonc: {e}")
     return len(errors) == 0, errors
 
 

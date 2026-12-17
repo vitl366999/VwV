@@ -224,6 +224,36 @@ def check_gui_workflow_assets() -> tuple[bool, list[str]]:
     return len(errors) == 0, errors
 
 
+def check_no_retired_local_root() -> tuple[bool, list[str]]:
+    errors = []
+    retired = "FiduSys_v" + "261212"
+    current = "FiduSys_v261216_arena_ai"
+    targets = [
+        KILO_ROOT / "kilo.jsonc",
+        PROJECT_ROOT / "AGENTS.md",
+        PROJECT_ROOT / "FIDUSYS_README.md",
+        PROJECT_ROOT / "manage_fidusys_diff.md",
+    ]
+    targets += list((PROJECT_ROOT / "docs").rglob("*.md"))
+    targets += list(KILO_ROOT.rglob("*.md"))
+    targets += list(KILO_ROOT.rglob("*.jsonc"))
+    for path in targets:
+        if path.is_file() and retired in path.read_text(encoding="utf-8"):
+            errors.append(
+                f"{path.relative_to(PROJECT_ROOT)}: contains retired local root"
+            )
+    kilo_raw = (KILO_ROOT / "kilo.jsonc").read_text(encoding="utf-8")
+    if current not in kilo_raw:
+        errors.append(
+            ".kilo/kilo.jsonc: missing current local root FiduSys_v261216_arena_ai"
+        )
+    from tools.sync_kilo_paths import audit_kilo_paths
+
+    for e in audit_kilo_paths(KILO_ROOT / "kilo.jsonc"):
+        errors.append(f".kilo/kilo.jsonc: {e}")
+    return len(errors) == 0, errors
+
+
 def main() -> int:
     checks = [
         ("kilo.jsonc schema & permission order", check_kilo_schema_and_security),
@@ -236,6 +266,7 @@ def main() -> int:
         ("Kahn DAG <-> EpistemicProbe 1:1 parity (8 domains)", check_dag_probe_parity),
         ("APPS_GUI_GUIDES tree, rules & factuality", check_gui_guides_tree),
         ("GUI skill, commands & supervisor routing", check_gui_workflow_assets),
+        ("No retired local Windows root (Arena profile)", check_no_retired_local_root),
     ]
     failed = 0
     for title, fn in checks:

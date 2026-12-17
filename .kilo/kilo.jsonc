@@ -34,7 +34,7 @@
       "command": [
         "python",
         "-u",
-        "D:\\Projects\\FiduSys_v261212\\.fidusys\\mcp_server.py"
+        "D:\\Projects\\FiduSys_v261216_arena_ai\\.fidusys\\mcp_server.py"
       ],
       "environment": {
         "PYTHONUTF8": "1",
@@ -53,7 +53,7 @@
       "command": [
         "python",
         "-u",
-        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\web_fetch_mcp.py"
+        "D:\\Projects\\FiduSys_v261216_arena_ai\\.fidusys\\tools\\web_fetch_mcp.py"
       ],
       "environment": {
         "PYTHONUTF8": "1",
@@ -79,7 +79,7 @@
       "command": [
         "python",
         "-u",
-        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\sysinternals_mcp.py"
+        "D:\\Projects\\FiduSys_v261216_arena_ai\\.fidusys\\tools\\sysinternals_mcp.py"
       ],
       "environment": {
         "SYSINTERNALS_PATH": "C:\\Tools\\Sysinternals",
@@ -94,7 +94,7 @@
       "command": [
         "python",
         "-u",
-        "D:\\Projects\\FiduSys_v261212\\.fidusys\\tools\\nmap_mcp.py"
+        "D:\\Projects\\FiduSys_v261216_arena_ai\\.fidusys\\tools\\nmap_mcp.py"
       ],
       "environment": {
         "PYTHONUTF8": "1",
